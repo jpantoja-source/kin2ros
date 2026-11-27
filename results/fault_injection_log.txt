@@ -1,0 +1,19 @@
+F1   differential  I6  yes nav2_consistency                         AMCL initial pose removed
+F2   differential  I1  yes nav2_consistency                         costmap base frame set to a frame that does not exist
+F3   differential  I2  yes nav2_consistency                         LiDAR gz_frame_id removed
+F4   differential  I5  yes nav2_consistency                         inflation radius 0.30 m, below the circumscribed radius
+F5   differential  I4  yes nav2_consistency                         controller-server odometry topic set to /odom
+F6   differential  I6  yes artifact_completeness,nav2_consistency   map image deleted
+F7   differential  I3  yes nav2_consistency                         costmap scan topic differs from the sensor topic
+F8   differential  V2  yes joint_crossrefs,nav2_consistency         controller refers to a wheel joint that does not exist
+F9   mecanum       I7  yes nav2_consistency                         AMCL differential motion model on the Mecanum platform
+F10  mecanum       I7  yes nav2_consistency                         MPPI differential motion model on the Mecanum platform
+F11  heterogeneous I6  yes nav2_consistency                         AMCL initial pose removed
+F12  ackermann     I8  yes nav2_consistency                         bicycle steering limit on both steering joints (D18)
+F13  ackermann     I8  yes nav2_consistency                         navigation frame at the chassis center (D17)
+F14  ackermann     I8  yes nav2_consistency                         tracking controller rotates in place
+F15  ackermann     I8  yes nav2_consistency                         stateful goal checker (D21)
+F16  ackermann     I8  yes nav2_consistency                         Spin loaded in the behavior server (D13)
+F17  ackermann     I8  yes nav2_consistency                         timer-driven replanning in the behavior tree (D19)
+F18  ackermann     I8  yes nav2_consistency                         reversing planner with another turning radius
+18/18 faults detected

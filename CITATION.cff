@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. The entry will be updated with the article reference when it is published."
+type: software
+title: "Kin2ROS-gen: generator of ROS 2 control, simulation and navigation packages from kinematic models of wheeled mobile robots"
+version: 0.2.0
+license: Apache-2.0
+repository-code: "https://github.com/jpantoja-source/kin2ros"
+url: "https://github.com/jpantoja-source/kin2ros"
+date-released: "2026-11-26"
+authors:
+  - family-names: "Pantoja-García"
+    given-names: "Jesús Said"
+    orcid: "https://orcid.org/0000-0001-5926-7066"
+  - family-names: "Rodríguez-Molina"
+    given-names: "Alejandro"
+    orcid: "https://orcid.org/0000-0002-6901-3833"
+  - family-names: "Villarreal-Cervantes"
+    given-names: "Miguel Gabriel"
+    orcid: "https://orcid.org/0000-0002-7565-8128"
+  - family-names: "Flores-Caballero"
+    given-names: "Geovanni"
+    orcid: "https://orcid.org/0000-0002-2624-9483"
+  - family-names: "Aldape-Pérez"
+    given-names: "Mario"
+    orcid: "https://orcid.org/0000-0002-1504-4714"
+  - family-names: "Márquez-Sánchez"
+    given-names: "Celso"
+    orcid: "https://orcid.org/0000-0001-6408-4395"
+  - family-names: "Paredes-Ballesteros"
+    given-names: "Jesús Aldo"
+    orcid: "https://orcid.org/0009-0008-5694-5309"
+keywords:
+  - ROS 2
+  - wheeled mobile robots
+  - kinematics
+  - code generation
+  - Navigation2
+  - Gazebo
+  - ros2_control
+abstract: >-
+  Kin2ROS-gen generates, from a wheel-level kinematic description, a complete ROS 2 package for a
+  wheeled mobile robot: robot description, ros2_control configuration, Gazebo world with LiDAR,
+  occupancy map, Navigation2 parameters, behavior trees and launch files. The controller and the
+  navigation plugins are selected from the mobility and steerability degrees of the configuration
+  and the topology of its wheels.

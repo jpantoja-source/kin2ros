@@ -1,0 +1,17 @@
+case           entries numeric params geometric structural constant
+differential        23      14    218         8         59      151
+mecanum             33      24    252         6         95      151
+ackermann           31      18    322        19        152      151
+heterogeneous       29      20    230        20         59      151
+omni3               24      17    269        22         96      151
+tricycle            23      14    320        18        151      151
+
+parameters of ackermann minus differential, by node:
+   controllers.yaml/ackermann_steering_controller               +27
+   controllers.yaml/diff_drive_controller                       -27
+   nav2_params.yaml/behavior_server                             -6
+   nav2_params.yaml/controller_server                           +28
+   nav2_params.yaml/planner_server                              +21
+   nav2_params.yaml/reversing/global_costmap                    +33
+   nav2_params.yaml/reversing/planner_server                    +28
+   total +104

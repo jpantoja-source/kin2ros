@@ -1,0 +1,914 @@
+{
+ "differential": {
+  "input_entries": 23,
+  "inputs": 14,
+  "params": 218,
+  "constant": 151,
+  "structural": 59,
+  "geometric": 8,
+  "geometric_params": {
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.y",
+    "chassis.length",
+    "chassis.width",
+    "left.radius",
+    "left.y",
+    "right.radius",
+    "right.y"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "chassis.length"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.y",
+    "chassis.length",
+    "chassis.width",
+    "left.radius",
+    "left.y",
+    "right.radius",
+    "right.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "chassis.length"
+   ],
+   "controllers.yaml/diff_drive_controller/ros__parameters/wheel_separation": [
+    "all lengths",
+    "all wheels.y",
+    "left.y",
+    "right.y"
+   ],
+   "controllers.yaml/diff_drive_controller/ros__parameters/wheel_radius": [
+    "all lengths",
+    "all wheels.radius",
+    "left.radius",
+    "right.radius"
+   ],
+   "controllers.yaml/diff_drive_controller/ros__parameters/left_wheel_radius_multiplier": [
+    "left.radius",
+    "right.radius"
+   ],
+   "controllers.yaml/diff_drive_controller/ros__parameters/right_wheel_radius_multiplier": [
+    "left.radius",
+    "right.radius"
+   ]
+  },
+  "rejected_perturbations": [
+   [
+    "left.x",
+    "'diff_bot': not generated: kappa = (1, 0) is not one of the five classes of Campion et al. (delta_m + delta_s >= 2 is re"
+   ],
+   [
+    "right.x",
+    "'diff_bot': not generated: kappa = (1, 0) is not one of the five classes of Campion et al. (delta_m + delta_s >= 2 is re"
+   ]
+  ]
+ },
+ "mecanum": {
+  "input_entries": 33,
+  "inputs": 24,
+  "params": 252,
+  "constant": 151,
+  "structural": 95,
+  "geometric": 6,
+  "geometric_params": {
+   "controllers.yaml/mecanum_drive_controller/ros__parameters/kinematics/sum_of_robot_center_projection_on_X_Y_axis": [
+    "all lengths",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.x",
+    "fl.y",
+    "fr.x",
+    "fr.y",
+    "rl.x",
+    "rl.y",
+    "rr.x",
+    "rr.y"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.x",
+    "fl.y",
+    "fr.x",
+    "fr.y",
+    "rl.x",
+    "rl.y",
+    "rr.x",
+    "rr.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.x",
+    "fl.y",
+    "fr.x",
+    "fr.y",
+    "rl.x",
+    "rl.y",
+    "rr.x",
+    "rr.y"
+   ],
+   "controllers.yaml/mecanum_drive_controller/ros__parameters/kinematics/wheels_radius": [
+    "all lengths",
+    "all wheels.radius"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths"
+   ]
+  },
+  "rejected_perturbations": [
+   [
+    "fl.radius",
+    "mecanum_bot: mecanum_drive_controller needs equal wheel radii"
+   ],
+   [
+    "fr.radius",
+    "mecanum_bot: mecanum_drive_controller needs equal wheel radii"
+   ],
+   [
+    "rl.radius",
+    "mecanum_bot: mecanum_drive_controller needs equal wheel radii"
+   ],
+   [
+    "rr.radius",
+    "mecanum_bot: mecanum_drive_controller needs equal wheel radii"
+   ]
+  ]
+ },
+ "ackermann": {
+  "input_entries": 31,
+  "inputs": 18,
+  "params": 322,
+  "constant": 151,
+  "structural": 152,
+  "geometric": 19,
+  "geometric_params": {
+   "controllers.yaml/ackermann_steering_controller/ros__parameters/wheelbase": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPath/curvature_lookahead_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPath/regulated_linear_scaling_min_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/curvature_lookahead_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/regulated_linear_scaling_min_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/max_robot_pose_search_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/planner_server/ros__parameters/GridBased/analytic_expansion_max_length": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/planner_server/ros__parameters/GridBased/minimum_turning_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/reversing/planner_server/ros__parameters/GridBased/analytic_expansion_max_length": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/reversing/planner_server/ros__parameters/GridBased/minimum_turning_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "controllers.yaml/ackermann_steering_controller/ros__parameters/traction_track_width": [
+    "all lengths",
+    "all wheels.y",
+    "rear_left.y",
+    "rear_right.y"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "front_left.radius",
+    "front_left.x",
+    "front_left.y",
+    "front_right.radius",
+    "front_right.x",
+    "front_right.y",
+    "rear_left.y",
+    "rear_right.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "front_left.radius",
+    "front_left.x",
+    "front_left.y",
+    "front_right.radius",
+    "front_right.x",
+    "front_right.y",
+    "rear_left.y",
+    "rear_right.y"
+   ],
+   "nav2_params.yaml/reversing/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "front_left.radius",
+    "front_left.x",
+    "front_left.y",
+    "front_right.radius",
+    "front_right.x",
+    "front_right.y",
+    "rear_left.y",
+    "rear_right.y"
+   ],
+   "controllers.yaml/ackermann_steering_controller/ros__parameters/steering_track_width": [
+    "all lengths",
+    "all wheels.y",
+    "front_left.y",
+    "front_right.y"
+   ],
+   "controllers.yaml/ackermann_steering_controller/ros__parameters/traction_wheels_radius": [
+    "all lengths",
+    "all wheels.radius"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x"
+   ],
+   "nav2_params.yaml/reversing/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x"
+   ]
+  },
+  "rejected_perturbations": [
+   [
+    "rear_left.x",
+    "'ackermann_bot': not generated: kappa = (0, 1): the lateral constraints admit no motion at the stored steering angles"
+   ],
+   [
+    "rear_left.radius",
+    "ackermann_bot: the rear wheels must have the same radius."
+   ],
+   [
+    "rear_right.x",
+    "'ackermann_bot': not generated: kappa = (0, 1): the lateral constraints admit no motion at the stored steering angles"
+   ],
+   [
+    "rear_right.radius",
+    "ackermann_bot: the rear wheels must have the same radius."
+   ]
+  ]
+ },
+ "heterogeneous": {
+  "input_entries": 29,
+  "inputs": 20,
+  "params": 230,
+  "constant": 151,
+  "structural": 59,
+  "geometric": 20,
+  "geometric_params": {
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[2]": [
+    "all wheels.radius",
+    "all wheels.y",
+    "rl.radius",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[5]": [
+    "all wheels.radius",
+    "all wheels.y",
+    "rl.y",
+    "rr.radius",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[8]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.alpha_deg",
+    "fl.radius",
+    "fl.x",
+    "fl.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[11]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fr.alpha_deg",
+    "fr.radius",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[0]": [
+    "all lengths",
+    "all wheels.radius",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.radius",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[1]": [
+    "all lengths",
+    "all wheels.radius",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.radius",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[2]": [
+    "all lengths",
+    "all wheels.radius",
+    "fl.alpha_deg",
+    "fl.radius",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[3]": [
+    "all lengths",
+    "all wheels.radius",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.radius",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[8]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.radius",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[9]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.radius",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[10]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.alpha_deg",
+    "fl.radius",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[11]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.alpha_deg",
+    "fl.x",
+    "fl.y",
+    "fr.alpha_deg",
+    "fr.radius",
+    "fr.x",
+    "fr.y",
+    "rl.y",
+    "rr.y"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.radius",
+    "fl.x",
+    "fl.y",
+    "fr.radius",
+    "fr.x",
+    "fr.y",
+    "rl.radius",
+    "rl.y",
+    "rr.radius",
+    "rr.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "fl.radius",
+    "fl.x",
+    "fl.y",
+    "fr.radius",
+    "fr.x",
+    "fr.y",
+    "rl.radius",
+    "rl.y",
+    "rr.radius",
+    "rr.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[0]": [
+    "all lengths",
+    "all wheels.radius",
+    "rl.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[3]": [
+    "all lengths",
+    "all wheels.radius",
+    "rr.radius"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x",
+    "fl.x",
+    "fr.x"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x",
+    "fl.x",
+    "fr.x"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[6]": [
+    "all lengths",
+    "all wheels.radius",
+    "fl.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[9]": [
+    "all lengths",
+    "all wheels.radius",
+    "fr.radius"
+   ]
+  },
+  "rejected_perturbations": [
+   [
+    "rl.x",
+    "'hetero_bot': not generated: kappa = (1, 0) is not one of the five classes of Campion et al. (delta_m + delta_s >= 2 is "
+   ],
+   [
+    "rr.x",
+    "'hetero_bot': not generated: kappa = (1, 0) is not one of the five classes of Campion et al. (delta_m + delta_s >= 2 is "
+   ]
+  ]
+ },
+ "omni3": {
+  "input_entries": 24,
+  "inputs": 17,
+  "params": 269,
+  "constant": 151,
+  "structural": 96,
+  "geometric": 22,
+  "geometric_params": {
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "chassis.length",
+    "chassis.width",
+    "w1.radius",
+    "w1.x",
+    "w1.y"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "chassis.length",
+    "chassis.width"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "chassis.length",
+    "chassis.width",
+    "w1.radius",
+    "w1.x",
+    "w1.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "chassis.length",
+    "chassis.width"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[2]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "w1.beta_deg",
+    "w1.radius",
+    "w1.x"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[3]": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.beta_deg",
+    "w1.radius",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[4]": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.alpha_deg",
+    "w1.beta_deg",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[5]": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.alpha_deg",
+    "w1.beta_deg",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[6]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.beta_deg",
+    "w1.radius",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[7]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.alpha_deg",
+    "w1.beta_deg",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[8]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w1.alpha_deg",
+    "w1.beta_deg",
+    "w1.x",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[1]": [
+    "all lengths",
+    "all wheels.radius",
+    "w1.beta_deg",
+    "w1.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[0]": [
+    "w1.alpha_deg",
+    "w1.beta_deg"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[5]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius",
+    "w2.x",
+    "w2.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[0]": [
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[1]": [
+    "all lengths",
+    "all wheels.radius",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/twist_estimator/[2]": [
+    "all lengths",
+    "all wheels.radius",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.x",
+    "w2.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[3]": [
+    "all lengths",
+    "all wheels.radius",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[4]": [
+    "all lengths",
+    "all wheels.radius",
+    "w2.alpha_deg",
+    "w2.beta_deg",
+    "w2.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[8]": [
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius",
+    "w3.x",
+    "w3.y"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[6]": [
+    "all lengths",
+    "all wheels.radius",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius"
+   ],
+   "controllers.yaml/kin2ros_kinematic_bridge/ros__parameters/wheel_speed_map/[7]": [
+    "all lengths",
+    "all wheels.radius",
+    "w3.alpha_deg",
+    "w3.beta_deg",
+    "w3.radius"
+   ]
+  },
+  "rejected_perturbations": []
+ },
+ "tricycle": {
+  "input_entries": 23,
+  "inputs": 14,
+  "params": 320,
+  "constant": 151,
+  "structural": 151,
+  "geometric": 18,
+  "geometric_params": {
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "chassis.length",
+    "chassis.width",
+    "front.radius",
+    "front.x",
+    "rear_left.x",
+    "rear_left.y",
+    "rear_right.x",
+    "rear_right.y"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "chassis.length",
+    "chassis.width",
+    "front.radius",
+    "front.x",
+    "rear_left.x",
+    "rear_left.y",
+    "rear_right.x",
+    "rear_right.y"
+   ],
+   "nav2_params.yaml/reversing/global_costmap/global_costmap/ros__parameters/footprint": [
+    "all lengths",
+    "all wheels.radius",
+    "all wheels.x",
+    "all wheels.y",
+    "chassis.length",
+    "chassis.width",
+    "front.radius",
+    "front.x",
+    "rear_left.x",
+    "rear_left.y",
+    "rear_right.x",
+    "rear_right.y"
+   ],
+   "controllers.yaml/tricycle_steering_controller/ros__parameters/wheelbase": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPath/curvature_lookahead_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPath/regulated_linear_scaling_min_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/curvature_lookahead_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/regulated_linear_scaling_min_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/controller_server/ros__parameters/FollowPathReversing/max_robot_pose_search_dist": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/planner_server/ros__parameters/GridBased/analytic_expansion_max_length": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/planner_server/ros__parameters/GridBased/minimum_turning_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/reversing/planner_server/ros__parameters/GridBased/analytic_expansion_max_length": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/reversing/planner_server/ros__parameters/GridBased/minimum_turning_radius": [
+    "all lengths",
+    "chassis.wheelbase"
+   ],
+   "nav2_params.yaml/local_costmap/local_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x",
+    "front.x",
+    "rear_left.x",
+    "rear_right.x"
+   ],
+   "nav2_params.yaml/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x",
+    "front.x",
+    "rear_left.x",
+    "rear_right.x"
+   ],
+   "nav2_params.yaml/reversing/global_costmap/global_costmap/ros__parameters/inflation_layer/inflation_radius": [
+    "all lengths",
+    "all wheels.x",
+    "front.x",
+    "rear_left.x",
+    "rear_right.x"
+   ],
+   "controllers.yaml/tricycle_steering_controller/ros__parameters/traction_track_width": [
+    "all lengths",
+    "all wheels.y",
+    "rear_left.y",
+    "rear_right.y"
+   ],
+   "controllers.yaml/tricycle_steering_controller/ros__parameters/traction_wheels_radius": [
+    "all lengths",
+    "all wheels.radius"
+   ]
+  },
+  "rejected_perturbations": [
+   [
+    "rear_left.radius",
+    "tricycle_bot: the traction wheels must have the same radius."
+   ],
+   [
+    "rear_right.radius",
+    "tricycle_bot: the traction wheels must have the same radius."
+   ],
+   [
+    "front.y",
+    "tricycle_bot: the steerable wheel of a tricycle must be on the centerline."
+   ]
+  ]
+ },
+ "explain": {
+  "cases": [
+   "ackermann",
+   "differential"
+  ],
+  "by_node": {
+   "controllers.yaml/ackermann_steering_controller": 27,
+   "controllers.yaml/diff_drive_controller": -27,
+   "nav2_params.yaml/behavior_server": -6,
+   "nav2_params.yaml/controller_server": 28,
+   "nav2_params.yaml/planner_server": 21,
+   "nav2_params.yaml/reversing/global_costmap": 33,
+   "nav2_params.yaml/reversing/planner_server": 28
+  }
+ }
+}

@@ -1,0 +1,60 @@
+[
+ {
+  "case": "TurtleBot 4 + nav2_bringup",
+  "source": "ros-navigation/navigation2 (jazzy), nav2_minimal_turtlebot_simulation (main)",
+  "findings": [
+   {
+    "check": "T1",
+    "finding": "loopback_simulator/ros__parameters/scan_frame_id = 'base_scan' is not a link of the URDF nor the odometry frame 'odom'"
+   }
+  ]
+ },
+ {
+  "case": "TurtleBot 3 Waffle + nav2_bringup",
+  "source": "ros-navigation/navigation2 (jazzy), nav2_minimal_turtlebot_simulation (main)",
+  "findings": []
+ },
+ {
+  "case": "TurtleBot 4 + turtlebot4_navigation",
+  "source": "turtlebot/turtlebot4 (jazzy), nav2_minimal_turtlebot_simulation (main)",
+  "findings": []
+ },
+ {
+  "case": "sam_bot (Nav2 tutorial)",
+  "source": "ros-navigation/navigation2_tutorials (jazzy)",
+  "findings": [
+   {
+    "check": "T1",
+    "finding": "loopback_simulator/ros__parameters/scan_frame_id = 'base_scan' is not a link of the URDF nor the odometry frame 'odom'"
+   },
+   {
+    "check": "T7",
+    "finding": "DiffDrive wheel_separation 0.4 differs from the URDF axle separation 0.3600"
+   }
+  ]
+ },
+ {
+  "case": "linorobot2 2WD",
+  "source": "linorobot/linorobot2 (jazzy)",
+  "findings": [
+   {
+    "check": "T1",
+    "finding": "loopback_simulator/ros__parameters/scan_frame_id = 'base_scan' is not a link of the URDF nor the odometry frame 'odom'"
+   }
+  ]
+ },
+ {
+  "case": "linorobot2 Mecanum",
+  "source": "linorobot/linorobot2 (jazzy)",
+  "findings": [
+   {
+    "check": "T1",
+    "finding": "loopback_simulator/ros__parameters/scan_frame_id = 'base_scan' is not a link of the URDF nor the odometry frame 'odom'"
+   },
+   {
+    "check": "T6",
+    "finding": "AMCL nav2_amcl::DifferentialMotionModel on a Mecanum drive"
+   }
+  ]
+ }
+]

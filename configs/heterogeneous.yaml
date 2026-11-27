@@ -1,0 +1,7 @@
+robot_name: hetero_bot
+chassis: {length: 0.5, width: 0.4, wheelbase: 0.5, track_width: 0.4}
+wheels:
+  - {name: rl, x: -0.25, y:  0.2, radius: 0.08, type: fixed}
+  - {name: rr, x: -0.25, y: -0.2, radius: 0.08, type: fixed}
+  - {name: fl, x:  0.25, y:  0.2, radius: 0.08, type: roller, alpha_deg: -45.0, num_rollers: 9}
+  - {name: fr, x:  0.25, y: -0.2, radius: 0.08, type: roller, alpha_deg:  45.0, num_rollers: 9}

@@ -1,0 +1,44 @@
+name: Bug report
+description: The generator fails, or a generated package does not build, launch or navigate
+labels: [bug]
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - Generation or static validation (no ROS needed)
+        - colcon build
+        - simulation.launch.py (Gazebo, controllers)
+        - navigation.launch.py (Nav2)
+        - Navigation behavior (the robot does not reach the goal)
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration file
+      description: Paste the YAML, or name the file in configs/ if it is unmodified.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command and its complete output. For navigation problems attach the log of navigation.launch.py.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: OS, Python, ROS 2 distribution, ros2_controllers, Navigation2, Gazebo
+      placeholder: Ubuntu 24.04, Python 3.12, Jazzy, ros2_controllers 4.42.1, Gazebo Sim 8.11

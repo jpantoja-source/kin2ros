@@ -1,0 +1,19 @@
+# Navigation goals in the `map` frame of the generated room (10 m x 8 m).
+# Every goal keeps >= 1.0 m clearance to walls and obstacles (checked against WorldSpec).
+# A goal is the pose of base_footprint, the navigation frame of the package.
+# The robot starts at the spawn pose (0, 0, 0) and returns there between runs.
+# For the car-like platform, experiments/goal_feasibility.py checks offline that
+# every leg has a path of radius R_min. G2, G4 and G9 leave the vehicle facing a
+# wall closer than a U-turn needs, so the return legs from them start in reverse.
+start: {x: 0.0, y: 0.0, yaw: 0.0}
+goals:
+  - {id: G1,  x:  3.0, y:  0.0, yaw:  0.00, purpose: "straight run, same heading"}
+  - {id: G2,  x:  3.5, y:  2.8, yaw:  1.57, purpose: "diagonal, passes the obstacle at (2.0, 1.5)"}
+  - {id: G3,  x:  0.0, y:  3.0, yaw:  3.14, purpose: "lateral displacement, opposite heading"}
+  - {id: G4,  x: -3.8, y:  3.0, yaw:  3.14, purpose: "long path next to the tall obstacle"}
+  - {id: G5,  x: -3.8, y:  0.0, yaw: -1.57, purpose: "behind the start, heading change of 90 deg"}
+  - {id: G6,  x: -3.5, y: -3.0, yaw:  0.00, purpose: "far corner, passes the obstacle at (-2.0, -1.5)"}
+  - {id: G7,  x:  0.0, y: -3.0, yaw:  0.00, purpose: "pure lateral offset"}
+  - {id: G8,  x:  3.5, y: -2.5, yaw:  1.57, purpose: "passes the obstacle at (1.5, -2.5)"}
+  - {id: G9,  x:  4.0, y: -0.5, yaw:  0.00, purpose: "close to the east wall"}
+  - {id: G10, x:  0.0, y:  0.0, yaw:  3.14, purpose: "return to the start with opposite heading (turning in place is impossible for car-like and offset-ICR layouts)"}

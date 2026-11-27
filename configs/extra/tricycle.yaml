@@ -1,0 +1,8 @@
+# Tricycle: two fixed rear wheels and one steerable front wheel (kappa = (1,1)).
+robot_name: tricycle_bot
+chassis: {length: 0.6, width: 0.4, wheelbase: 0.5, track_width: 0.4}
+wheels:
+  - {name: rear_left,  x: -0.25, y:  0.2, radius: 0.08, type: fixed}
+  - {name: rear_right, x: -0.25, y: -0.2, radius: 0.08, type: fixed}
+  - {name: front,      x:  0.25, y:  0.0, radius: 0.08, type: steerable,
+     beta_deg: 0.0, steer_actuated: true, steering_group: front}

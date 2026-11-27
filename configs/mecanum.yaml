@@ -1,0 +1,7 @@
+robot_name: mecanum_bot
+chassis: {length: 0.5, width: 0.4, wheelbase: 0.4, track_width: 0.4}
+wheels:
+  - {name: fl, x:  0.2, y:  0.2, radius: 0.08, type: roller, alpha_deg: -45.0, num_rollers: 9}
+  - {name: fr, x:  0.2, y: -0.2, radius: 0.08, type: roller, alpha_deg:  45.0, num_rollers: 9}
+  - {name: rl, x: -0.2, y:  0.2, radius: 0.08, type: roller, alpha_deg:  45.0, num_rollers: 9}
+  - {name: rr, x: -0.2, y: -0.2, radius: 0.08, type: roller, alpha_deg: -45.0, num_rollers: 9}

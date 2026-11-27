@@ -1,0 +1,27 @@
+A  correct random packages: 278 generated, 0 flagged (false positives), 22 rejected
+B  semantics-preserving rewrites: 24 variants, 0 flagged
+C  single-leaf mutations: 2287 mutants
+   category                               mutants detected admiss.  loud missed
+   frames                                      88       88       0     0      0
+   topics                                      64       64       0     0      0
+   joints and interfaces                       29       29       0     0      0
+   geometry and ranges                        268      118     150     0      0
+   initial pose                                48       36      12     0      0
+   motion model and platform behavior          52       27       8    17      0
+   plugin ids and references                  242       46       0   196      0
+   tuning                                    1496        0       0     0   1496
+   missed outside tuning:
+D  kinematic mutations: 10/13 detected
+   P1   mecanum        missed   roller friction set to the hub value (rollers no longer roll freely)
+   P2   differential   missed   wheel mass multiplied by 50
+   P3   ackermann      missed   controller switch timeout of 1 s at a real-time factor of 0.25 (D23)
+   K1   differential   DETECTED radius of the left wheel +10% in the URDF
+   K2   differential   DETECTED left wheel 2 cm further out in the URDF
+   K3   mecanum        DETECTED roller angle of one wheel with the opposite sign
+   K4   mecanum        DETECTED roller angles of all wheels with the opposite sign
+   K5   mecanum        DETECTED radius of all wheels +10% in the URDF
+   K6   ackermann      DETECTED front axle 3 cm further forward in the URDF
+   K7   heterogeneous  DETECTED roller angle of one roller wheel with the opposite sign
+   K8   omni3          DETECTED omni wheels replaced by 45 deg roller wheels in the URDF
+   K9   heterogeneous  DETECTED radius of the fixed wheels +10% in the URDF
+   K10  tricycle       DETECTED steered wheel 3 cm further forward in the URDF

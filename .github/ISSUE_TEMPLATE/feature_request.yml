@@ -1,0 +1,20 @@
+name: Feature request
+description: A wheel type, controller, navigation plugin, world or check that the generator should support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: The robot or use case, and what the generator does today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How it could work. For a new platform, give the wheel layout and the expected mobility degrees if you know them.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

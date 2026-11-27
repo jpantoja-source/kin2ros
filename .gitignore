@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dist/
+
+# colcon workspace
+build/
+install/
+log/
+
+# generated packages and scratch output
+out/
+out_cli/
+generated/
+*_description/
+
+# experiment by-products (the CSV files in results/ are tracked)
+results/*.tex
+*.log
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store

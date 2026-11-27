@@ -1,0 +1,13 @@
+# Two goals that have no forward path on one of their legs, for the car-like
+# (Ackermann) package. A goal is the pose of base_footprint (midpoint of the
+# rear axle); the east wall is at x = 5.0 m and the footprint reaches 0.58 m
+# ahead of base_footprint.
+#
+#   start -> A   forward
+#   A -> start   no forward path (nose at the wall): reverse, then forward
+#   start -> B   no forward path into the goal: the car backs into it
+#   B -> start   forward
+start: {x: 0.0, y: 0.0, yaw: 0.0}
+goals:
+  - {id: A, x: 4.3, y:  1.0, yaw: 0.00, purpose: "nose against the east wall"}
+  - {id: B, x: 4.5, y: -1.5, yaw: 3.14, purpose: "back against the east wall (reverse parking)"}

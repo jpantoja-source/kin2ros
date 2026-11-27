@@ -1,0 +1,8 @@
+# Three omnidirectional wheels at 120 degrees (kappa = (3,0)).
+# No stock controller has this topology: the kinematic bridge is generated.
+robot_name: omni3_bot
+chassis: {length: 0.4, width: 0.4}
+wheels:
+  - {name: w1, x:  0.2000, y:  0.0000, radius: 0.06, type: roller, beta_deg:  90.0, alpha_deg: 0.0}
+  - {name: w2, x: -0.1000, y:  0.1732, radius: 0.06, type: roller, beta_deg: 210.0, alpha_deg: 0.0}
+  - {name: w3, x: -0.1000, y: -0.1732, radius: 0.06, type: roller, beta_deg: 330.0, alpha_deg: 0.0}
