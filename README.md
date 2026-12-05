@@ -18,8 +18,6 @@ mobility/steerability degrees κ = (δm, δs) of the wheel configuration.
 ## Install
 
 ```bash
-git clone https://github.com/jpantoja-source/kin2ros.git
-cd kin2ros
 pip install -e .                         # numpy, PyYAML; installs the `kin2ros` command
 # or, without installing the package:
 pip install -r requirements.txt
@@ -45,11 +43,16 @@ python -m kin2ros_generator.cli configs/differential.yaml -o ~/ros2_ws/src --val
 python -m kin2ros_generator.cli configs/ackermann.yaml    -o ~/ros2_ws/src --validate
 python -m kin2ros_generator.cli configs/mecanum.yaml      -o ~/ros2_ws/src --validate
 python -m kin2ros_generator.cli configs/heterogeneous.yaml -o ~/ros2_ws/src --validate
+python -m kin2ros_generator.cli configs/extra/omni3.yaml    -o ~/ros2_ws/src --validate
+python -m kin2ros_generator.cli configs/extra/tricycle.yaml -o ~/ros2_ws/src --validate
 # optional: --velocity-smoother
 ```
 
 `--validate` runs six static checks (URDF, joint cross-references, TF tree, wheel ground contact,
-artifact completeness incl. Spin-free BTs, Nav2 cross-artifact consistency) and exits with status 2 on failure.
+artifact completeness incl. Spin-free BTs, and cross-artifact consistency, which also compares the
+controller geometry with the URDF and recovers the wheel kinematics from it) and exits with status 2 on failure.
+A configuration that the generator cannot realize (for example a swerve layout) is rejected with the reason,
+and nothing is written.
 Edit `maintainer` in the generated `package.xml` before publishing a package.
 
 ## Build and run (two terminals)
@@ -64,7 +67,8 @@ ros2 launch <name>_description simulation.launch.py use_rviz:=false
 ros2 launch <name>_description navigation.launch.py
 ```
 
-`<name>` is `diff_bot`, `mecanum_bot`, `ackermann_bot` or `hetero_bot` (see `robot_name` in each YAML).
+`<name>` is `diff_bot`, `mecanum_bot`, `ackermann_bot`, `hetero_bot`, `omni3_bot` or `tricycle_bot`
+(see `robot_name` in each YAML).
 In RViz: *2D Pose Estimate* is preset (AMCL initial pose), then give a *Nav2 Goal*.
 
 ### Manual drive (TwistStamped, use sim time)
@@ -86,7 +90,8 @@ ros2 topic pub -r 10 --use-sim-time <topic> geometry_msgs/msg/TwistStamped \
 No ros2_controllers plugin matches a layout such as 2 fixed + 2 roller wheels. Kin2ROS therefore
 emits the stock `forward_command_controller` (wheel velocities) plus a generated node
 `kin2ros_kinematic_bridge.py` that applies φ̇ = ρ⁻¹ J_φ P ξ to Nav2 commands and
-ξ̂ = J_φ⁺ ρ φ̇ to `/joint_states` to publish odometry and the `odom → base_footprint` TF.
+ξ̂ = (J_φ P)⁺ ρ φ̇ to `/joint_states` to publish odometry and the `odom → base_footprint` TF
+(the estimate is always a feasible twist).
 The matrices are stored in `config/controllers.yaml`; nothing is compiled.
 Infeasible command components are projected out by P.
 
