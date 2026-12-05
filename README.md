@@ -18,12 +18,28 @@ mobility/steerability degrees κ = (δm, δs) of the wheel configuration.
 ## Install
 
 ```bash
-pip install -e .                         # numpy, PyYAML; installs the `kin2ros` command
-# or, without installing the package:
-pip install -r requirements.txt
+git clone https://github.com/jpantoja-source/kin2ros.git
+cd kin2ros
 ```
 
-The generator needs Python 3.10 or later and no ROS installation.
+**With ROS 2 Jazzy installed, nothing else is needed.** The generator uses only numpy and PyYAML, which
+ROS 2 already installs (`python3-numpy`, `python3-yaml`). Run it from the repository root:
+
+```bash
+python3 -m kin2ros_generator.cli configs/differential.yaml -o ~/ros2_ws/src --validate
+```
+
+**Without ROS 2, or to get the `kin2ros` command**, install it in a virtual environment:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # Ubuntu 24.04: sudo apt install python3.12-venv
+pip install -e .                         # numpy, PyYAML; installs the `kin2ros` command
+```
+
+The generator needs Python 3.10 or later, numpy 1.24 or later, and PyYAML; it was tested with numpy 1.26
+(Ubuntu 24.04) and 2.5. Ubuntu 24.04 does not allow `pip install` into the system Python, hence the virtual
+environment, which also keeps the packages that pip installs away from the Python of ROS 2. Leave it
+(`deactivate`) before `colcon build`, which must use the system Python of ROS 2.
 
 Runtime (to simulate/navigate): ROS 2 Jazzy, Gazebo Harmonic, `ros_gz`, `gz_ros2_control`,
 `ros2_controllers`, `nav2_bringup`, `xacro`, `rviz2`, `xterm` (teleop).
@@ -39,12 +55,13 @@ ros-jazzy-ackermann-steering-controller ros-jazzy-tricycle-steering-controller`.
 
 ```bash
 # from the repository root; -o is your colcon workspace src/
-python -m kin2ros_generator.cli configs/differential.yaml -o ~/ros2_ws/src --validate
-python -m kin2ros_generator.cli configs/ackermann.yaml    -o ~/ros2_ws/src --validate
-python -m kin2ros_generator.cli configs/mecanum.yaml      -o ~/ros2_ws/src --validate
-python -m kin2ros_generator.cli configs/heterogeneous.yaml -o ~/ros2_ws/src --validate
-python -m kin2ros_generator.cli configs/extra/omni3.yaml    -o ~/ros2_ws/src --validate
-python -m kin2ros_generator.cli configs/extra/tricycle.yaml -o ~/ros2_ws/src --validate
+# (`kin2ros <config>` does the same after `pip install -e .`)
+python3 -m kin2ros_generator.cli configs/differential.yaml -o ~/ros2_ws/src --validate
+python3 -m kin2ros_generator.cli configs/ackermann.yaml    -o ~/ros2_ws/src --validate
+python3 -m kin2ros_generator.cli configs/mecanum.yaml      -o ~/ros2_ws/src --validate
+python3 -m kin2ros_generator.cli configs/heterogeneous.yaml -o ~/ros2_ws/src --validate
+python3 -m kin2ros_generator.cli configs/extra/omni3.yaml    -o ~/ros2_ws/src --validate
+python3 -m kin2ros_generator.cli configs/extra/tricycle.yaml -o ~/ros2_ws/src --validate
 # optional: --velocity-smoother
 ```
 
@@ -52,7 +69,8 @@ python -m kin2ros_generator.cli configs/extra/tricycle.yaml -o ~/ros2_ws/src --v
 artifact completeness incl. Spin-free BTs, and cross-artifact consistency, which also compares the
 controller geometry with the URDF and recovers the wheel kinematics from it) and exits with status 2 on failure.
 A configuration that the generator cannot realize (for example a swerve layout) is rejected with the reason,
-and nothing is written.
+and nothing is written. The check report is printed to standard error; to keep only the summary line,
+append `2>&1 | grep 'checks passed'`.
 Edit `maintainer` in the generated `package.xml` before publishing a package.
 
 ## Build and run (two terminals)
@@ -261,9 +279,13 @@ length or on the residual of a steering linkage. The omnidirectional plugins are
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -v   # generation + validation of all 6 configs, kinematics, bridge numerics, BTs
-python run_all.py out                     # table: κ, controller, planner, files, time, validation
+python3 -m unittest discover -s tests -v   # generation + validation of all 6 configs, kinematics, bridge numerics, BTs
+python3 run_all.py out                     # table: κ, controller, planner, files, time, validation
 ```
+
+With pytest (`pip install pytest`) in a terminal where ROS 2 is sourced, run
+`env -u PYTHONPATH python3 -m pytest -q tests`: otherwise pytest loads the `launch_testing` plugin of ROS 2,
+which fails inside the virtual environment (`No module named 'lark'`). The tests do not need ROS 2.
 
 ## Validation levels
 
